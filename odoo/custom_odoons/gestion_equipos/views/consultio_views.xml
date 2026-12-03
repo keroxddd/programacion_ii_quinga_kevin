@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista: cómo se ve la tabla de equipos -->
+    <record id="equipo_consultorio_view_list" model="ir.ui.view">
+        <field name="name">equipo.prestamos.consultorio.view.list</field>
+        <field name="model">consultorio.veterinario</field>
+        <field name="arch" type="xml">  
+            <list string="Consultorios">
+                <field name="codigo"/>
+                <field name="nombre"/>
+                <field name="especialidad"/>
+                <field name="estado"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario: cómo se ve la ficha de un equipo -->
+    <record id="equipo_consultorio_view_form" model="ir.ui.view">
+        <field name="name">equipo.consultorio.view.form</field>
+        <field name="model">consultorio.veterinario</field>
+        <field name="arch" type="xml">
+            <form string="Consultorio">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="nombre"/>
+                        <h1>
+                            <field name="nombre" placeholder="Ej. Consultorio Central"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="codigo"/>
+                        </group>
+                        <group>
+                            <field name="especialidad"/>
+                            <field name="estado"/>
+                            <field name="capacidad"/>
+                            <field name="veterinario_id"/>
+                            <field name="fecha_ultima_limpieza"/>
+                            <field name="notas"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción: qué modelo abrir y con qué vistas.
+         El menú ④ la referencia por este id. -->
+    <record id="action_equipo_consultorio" model="ir.actions.act_window">
+        <field name="name">Consultorios</field>
+        <field name="res_model">consultorio.veterinario</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primer marca para empezar a gestionar equipos.
+            </p>
+            <p>
+                Una marca es un icono comercial que presenta a un equipo
+                HP, Dell, Lenovo, etc.
+            </p>
+        </field>
+    </record>
+
+
+    <!-- ④b Menú hoja: parent → ④a,  action → ③ -->
+    <menuitem id="menu_equipo_consultorio"
+              name="Consultorios"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_consultorio"
+              sequence="10"/>
+
+</odoo>

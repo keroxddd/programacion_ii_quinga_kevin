@@ -66,7 +66,6 @@
           Desaparece de la barra si se queda sin hijos. -->
     <menuitem id="menu_equipo_prestamos_root"
               name="Préstamos de Equipos"
-              groups="equipo_prestamos.group_equipo_prestamos_user"
               sequence="10"/>
 
     <!-- ④b Menú hoja: parent → ④a,  action → ③ -->
