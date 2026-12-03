@@ -15,6 +15,7 @@ Long description of module's purpose
     # for the full list
     'category': 'Uncategorized',
     'version': '0.1',
+    'license': 'LGPL-3',
 
     # any module necessary for this one to work correctly
     'depends': ['base'],
@@ -24,6 +25,11 @@ Long description of module's purpose
         'security/ir.model.access.csv',
         'views/views.xml',
         'views/templates.xml',
+        'views/equipo_views.xml',
+        'views/marcas_views.xml',
+        'views/consultio_views.xml',
+        'views/prestamos_views.xml',
+        'views/etiquetas_views.xml',
     ],
     # only loaded in demonstration mode
     'demo': [
