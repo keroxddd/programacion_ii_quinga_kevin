@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista -->
+    <record id="consultorio_cita_view_list" model="ir.ui.view">
+        <field name="name">consultorio.veterinario.cita.view.list</field>
+        <field name="model">consultorio.veterinario.cita</field>
+        <field name="arch" type="xml">
+            <list string="Citas"
+                  decoration-success="estado == 'atendida'"
+                  decoration-muted="estado == 'cancelada'">
+                <field name="fecha"/>
+                <field name="mascota_id"/>
+                <field name="propietario_id"/>
+                <field name="consultorio_id"/>
+                <field name="veterinario_id"/>
+                <field name="estado" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario -->
+    <record id="consultorio_cita_view_form" model="ir.ui.view">
+        <field name="name">consultorio.veterinario.cita.view.form</field>
+        <field name="model">consultorio.veterinario.cita</field>
+        <field name="arch" type="xml">
+            <form string="Cita">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="mascota_id"/>
+                            <field name="propietario_id"/>
+                            <field name="consultorio_id"/>
+                            <field name="veterinario_id"/>
+                            <field name="fecha"/>
+                            <field name="motivo"/>
+                            <field name="estado"/>
+                        </group>
+                        <group>
+                            <field name="etiqueta_ids" widget="many2many_tags"/>
+                            <field name="diagnostico"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción -->
+    <record id="action_consultorio_cita" model="ir.actions.act_window">
+        <field name="name">Citas</field>
+        <field name="res_model">consultorio.veterinario.cita</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primera cita veterinaria.
+            </p>
+            <p>
+                Una cita une a una mascota con un consultorio y un veterinario.
+            </p>
+        </field>
+    </record>
+
+    <!-- ④ Menú -->
+    <menuitem id="menu_consultorio_cita"
+              name="Citas"
+              parent="menu_equipo_prestamos_root"
+              action="action_consultorio_cita"
+              sequence="30"/>
+
+</odoo>

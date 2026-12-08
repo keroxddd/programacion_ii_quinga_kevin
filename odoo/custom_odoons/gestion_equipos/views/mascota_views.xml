@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ① Vista de lista -->
+    <record id="consultorio_mascota_view_list" model="ir.ui.view">
+        <field name="name">consultorio.veterinario.mascota.view.list</field>
+        <field name="model">consultorio.veterinario.mascota</field>
+        <field name="arch" type="xml">
+            <list string="Mascotas">
+                <field name="codigo"/>
+                <field name="name"/>
+                <field name="especie"/>
+                <field name="raza"/>
+                <field name="propietario_id"/>
+                <field name="estado" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ② Vista de formulario (con el historial de citas: One2many) -->
+    <record id="consultorio_mascota_view_form" model="ir.ui.view">
+        <field name="name">consultorio.veterinario.mascota.view.form</field>
+        <field name="model">consultorio.veterinario.mascota</field>
+        <field name="arch" type="xml">
+            <form string="Mascota">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. Firulais"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="codigo" placeholder="MA-0001"/>
+                            <field name="especie"/>
+                            <field name="raza"/>
+                        </group>
+                        <group>
+                            <field name="propietario_id"/>
+                            <field name="fecha_nacimiento"/>
+                            <field name="estado"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Historial de citas">
+                            <field name="cita_ids">
+                                <list>
+                                    <field name="fecha"/>
+                                    <field name="consultorio_id"/>
+                                    <field name="veterinario_id"/>
+                                    <field name="motivo"/>
+                                    <field name="estado"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ③ Acción -->
+    <record id="action_consultorio_mascota" model="ir.actions.act_window">
+        <field name="name">Mascotas</field>
+        <field name="res_model">consultorio.veterinario.mascota</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Registra tu primera mascota para empezar a gestionar citas.
+            </p>
+            <p>
+                Una mascota es el paciente de la veterinaria y pertenece
+                a un propietario.
+            </p>
+        </field>
+    </record>
+
+    <!-- ④ Menú -->
+    <menuitem id="menu_consultorio_mascota"
+              name="Mascotas"
+              parent="menu_equipo_prestamos_root"
+              action="action_consultorio_mascota"
+              sequence="20"/>
+
+</odoo>

@@ -26,4 +26,10 @@ class Consultorio(models.Model):
         domain=[('is_company', '=', False)]
     )
     fecha_ultima_limpieza = fields.Datetime(string='Última limpieza')
-    notas = fields.Text(string='Notas')   
+    notas = fields.Text(string='Notas')
+
+    cita_ids = fields.One2many(
+        comodel_name='consultorio.veterinario.cita',
+        inverse_name='consultorio_id',
+        string='Citas del consultorio',
+    )
