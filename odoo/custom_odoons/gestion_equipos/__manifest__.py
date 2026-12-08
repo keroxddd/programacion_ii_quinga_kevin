@@ -30,6 +30,9 @@ Long description of module's purpose
         'views/consultio_views.xml',
         'views/prestamos_views.xml',
         'views/etiquetas_views.xml',
+        'views/mascota_views.xml',
+        'views/cita_views.xml',
+        'views/etiqueta_cita_views.xml',
     ],
     # only loaded in demonstration mode
     'demo': [

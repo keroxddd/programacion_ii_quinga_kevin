@@ -4,3 +4,6 @@ access_equipos_prestamos_equipos,equipo.prestamos.equipo,model_equipo_prestamos_
 access_consultorio_veterinario,consultorio.veterinario,model_consultorio_veterinario,base.group_user,1,1,1,1
 access_equipos_prestamos_prestamos,equipo.prestamos.prestamo,model_equipo_prestamos_prestamo,base.group_user,1,1,1,1
 access_equipos_prestamos_etiquetas,equipo.prestamos.etiquetas,model_equipo_prestamos_etiquetas,base.group_user,1,1,1,1
+access_consultorio_veterinario_mascota,consultorio.veterinario.mascota,model_consultorio_veterinario_mascota,base.group_user,1,1,1,1
+access_consultorio_veterinario_cita,consultorio.veterinario.cita,model_consultorio_veterinario_cita,base.group_user,1,1,1,1
+access_consultorio_veterinario_etiqueta,consultorio.veterinario.etiqueta,model_consultorio_veterinario_etiqueta,base.group_user,1,1,1,1

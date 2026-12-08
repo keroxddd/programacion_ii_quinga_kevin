@@ -4,3 +4,6 @@ from . import marcas
 from . import consultorio
 from . import prestamos
 from . import etiqueta
+from . import mascota
+from . import etiqueta_cita
+from . import cita

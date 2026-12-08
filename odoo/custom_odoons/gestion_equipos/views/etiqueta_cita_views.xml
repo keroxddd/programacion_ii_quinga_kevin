@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="consultorio_etiqueta_view_list" model="ir.ui.view">
+        <field name="name">consultorio.veterinario.etiqueta.view.list</field>
+        <field name="model">consultorio.veterinario.etiqueta</field>
+        <field name="arch" type="xml">
+            <list string="Etiquetas de citas">
+                <field name="name"/>
+                <field name="codigo"/>
+                <field name="descripcion"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="consultorio_etiqueta_view_form" model="ir.ui.view">
+        <field name="name">consultorio.veterinario.etiqueta.view.form</field>
+        <field name="model">consultorio.veterinario.etiqueta</field>
+        <field name="arch" type="xml">
+            <form string="Etiqueta de cita">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Ej. Vacunación"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="codigo"/>
+                        <field name="descripcion"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_consultorio_etiqueta" model="ir.actions.act_window">
+        <field name="name">Etiquetas de citas</field>
+        <field name="res_model">consultorio.veterinario.etiqueta</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_consultorio_etiqueta"
+              name="Etiquetas de citas"
+              parent="menu_equipo_prestamos_root"
+              action="action_consultorio_etiqueta"
+              sequence="50"/>
+</odoo>
