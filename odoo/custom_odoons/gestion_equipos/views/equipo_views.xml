@@ -8,8 +8,8 @@
         <field name="arch" type="xml">
             <list string="Equipos"
                   decoration-success="estado == 'disponible'"
-                  decoration-muted="estado == 'prestado'"
-                  decoration-warning="estado == 'mantenimiento'">
+                  decoration-warning="estado == 'mantenimiento'"
+                  decoration-muted="estado == 'prestado'">
                 <field name="codigo"/>
                 <field name="name"/>
                 <field name="categoria"/>

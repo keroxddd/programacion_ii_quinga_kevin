@@ -7,3 +7,30 @@ python odoo/odoo-bin --config=odoo-dev.conf shell -d odoo19_dev
 
 arranque modelo 
 python odoo/odoo-bin --config=odoo-dev.conf
+
+Mascotas.create([
+    {
+        'name': 'Luciana',
+        'codigo': '123',
+        'especie': 'gato',
+        'raza' : 'mestizo',
+        'fecha_nacimiento' : '2010-12-12',
+        'propietario_id': 9,
+    },
+    {
+        'name': 'PEPE',
+        'codigo': '1333',
+        'especie': 'perro',
+        'raza' : 'mestizo',
+        'fecha_nacimiento' : '2009-10-12',
+        'propietario_id': 36,
+    },
+        {
+        'name': 'juan',
+        'codigo': '888',
+        'especie': 'perro',
+        'raza' : 'mestizo',
+        'fecha_nacimiento' : '2019-05-12',
+        'propietario_id': 19,
+    }
+])

@@ -1,3 +1,107 @@
+#Instancia de modelo 
+from click import Command
+
+from equipo_prestamos.models.mascota import Mascota
+
+
+Etiqueta=env['equipo.etiqueta']
+
+#recuperar datos
+etiquetas=Etiqueta.search([])
+
+#imprimir ids
+etiqueta_ids
+
+#tamaño de un arreglo
+len(arreglo)
+
+#filtrar datos de una base de datos
+equipos.filtered(lambda e: e.estado == 'disponible')
+
+
+
+#para borrar cache(luego hay que volver a 
+# montar los modelos y consultar en la base de datos)
+env.cr.rollback()
+env.invalidate_all()
+
+
+# recorrer con condicionales
+for equipo in esquipos:
+    print("Nombre del equipo: "+ equipo_name)
+    if (equipo.marca_id):
+        print("marca :"+ rquipo.marca_id.name)
+
+
+#ver el nombre de quien esta conectado
+env.user.name
+
+
+
+
+
+# ------------------ teoria de conjuntos -----------------------
+
+# UNION
+
+a = Equipo.browse([1,2,3])
+b = Equipo.browse([2,3,4])
+a | b
+
+>>> equipo.prestamos.equipo(1, 2, 3, 4)
+
+
+# INTERSECCION
+
+a = Equipo.browse([1,2,3])
+b = Equipo.browse([2,3,4])
+a & b
+
+>>> equipo.prestamos.equipo(2, 3)
+
+
+# RESTA 
+
+a = Equipo.browse([1,2,3])
+b = Equipo.browse([2,3,4])
+a - b
+
+>>> equipo.prestamos.equipo(1,)
+
+
+# consulta de grupos asociados o grupos usuarios
+
+env.ref('base.group_user')
+>>> res.groups(1,)
+
+# consulta de contexto 
+
+env.context
+>>> {'lang': 'en_US', 'tz': 'Europe/Brussels', 'uid': 1}
+
+
+# privilegios elevados
+env['equipo.prestamos.prestamo'].sudo().search_count([])
+
+# Consutlas
+
+Equipo.search([('estado', '=', 'disponible'), ('name', '=', 'nueva laptop')])
+Equipo.search([('estado', '=', 'disponible')])
+
+
+
+
+
+
+
+def dominio_equipos(self, categoria=None, estado=None):
+    filtro = []
+    if categoria:
+        filtro.append(('categoria', '=', 'proyector'))
+    if estado:
+        filtro.append(('estado', '=', 'disponible'))
+    return self.env['equipo.prestamos.equipo'].search(filtro)
+
 #Instancia de modelo
 Etiqueta=env['equipo.prestamos.etiqueta']
 Equipo=env['equipo.prestamos.equipo']
@@ -117,3 +221,34 @@ def dominio_equipos(categoria=None,solo_disponibles=False):
     if solo_disponibles:
         filtro.append(('estado','=','disponible'))
     return env['equipo.prestamos.equipo'].search(filtro)
+
+equipos=dominio_equipos(categoria='proyector', estado='disponible').search([])
+
+
+
+Etiqueta.create([{'name':'Equipo de oficina', 'codigo': 'eq011', 'descripcion': 'descripcion equipos de oficina'}, {'name': 'Mesas de oficina', 'codigo': 'mesas', 'descripcion': 'mesas para la UTE'}])
+
+
+env.cr.commit() #para guardar los cambios en la base de datos
+
+Mascota.search([('codigo','=', 'm-005')]).write({'estado':'no_atendido'})
+
+Etiqueta.create([{
+        'name':'Monitor HP',
+        'codigo': 'mon021',
+        'descripcion': 'monitor',
+        'prestamos_ids': [
+            Command.create({'solicitante_id': 3, 'fecha_prestamo': '2024-06-01'}),
+            Command.create({'solicitante_id': 4, 'fecha_prestamo': '2024-06-05'})
+        ]
+    }
+    ])
+
+
+etiqueta_para_eliminar=Etiqueta.browse(6)
+etiqueta_para_eliminar.unlink() #eliminar registro de la base de datos
+Equipo.search_read([('estado', '=', 'disponible')], ['name', 'codigo', 'categoria']) #para buscar y leer registros de la base de datos, devuelve una lista de diccionarios con los campos especificados
+
+
+
+env['equipo.prestamos.prestamo']._read_group(domain=[],groupby=['estado'],aggregates=['id:count'])
