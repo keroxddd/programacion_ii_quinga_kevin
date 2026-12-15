@@ -247,8 +247,17 @@ Etiqueta.create([{
 
 etiqueta_para_eliminar=Etiqueta.browse(6)
 etiqueta_para_eliminar.unlink() #eliminar registro de la base de datos
+
 Equipo.search_read([('estado', '=', 'disponible')], ['name', 'codigo', 'categoria']) #para buscar y leer registros de la base de datos, devuelve una lista de diccionarios con los campos especificados
-
-
-
 env['equipo.prestamos.prestamo']._read_group(domain=[],groupby=['estado'],aggregates=['id:count'])
+env['equipo.prestamos.prestamo']._read_group(domain=[],groupby=['estado'],aggregates=['id:count_distinct'])
+
+Prestamo._read_group(domain=[], aggregates=['dias_atrasos:sum'])
+Prestamo._read_group(domain=[], aggregates=['dias_atrasos:avg'])
+Prestamo._read_group(domain=[], aggregates=['dias_atrasos:min','dias_atrasos:max'])
+
+
+#Archivo 1
+exec(open('/home/kevin/programacion_ii_quinga_kevin/odoo/custom_odoons/gestion_equipos/scripts/1_contar_equipos.py', encoding='utf-8').read())
+#Archivo 2
+exec(open('/home/kevin/programacion_ii_quinga_kevin/odoo/custom_odoons/gestion_equipos/scripts/2_listar_equipos.py', encoding='utf-8').read())

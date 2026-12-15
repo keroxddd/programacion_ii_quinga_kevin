@@ -46,3 +46,8 @@ class Prestamo(models.Model):
         column2='etiqueta_id',
         string='Etiquetas',
     )
+
+    dias_atrasos = fields.Integer(
+        string='Días de atraso',
+        default=0,
+    )
